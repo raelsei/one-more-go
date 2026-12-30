@@ -1,6 +1,8 @@
 ---
 name: "Small bites, complete sets"
 line: "A distant goal does not pull by itself."
+sees: 'The big goal is so far away that nobody moves towards it.'
+words: 'grind, collection, too long, far, slow'
 evidence: Medium
 part: One more lap
 ---

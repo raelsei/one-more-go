@@ -1,6 +1,8 @@
 ---
 name: "Feedback that means something"
 line: "Effects hold players when they announce success. Effects on everything are noise."
+sees: 'Hits and pickups feel like nothing happened.'
+words: 'flat, weak, juice, impact, dull, boring combat'
 evidence: Strong
 part: The first minute
 ---

@@ -1,6 +1,8 @@
 ---
 name: "A message about their world"
 line: "\"We miss you\" brings back nobody. \"Your iron is ready\" does."
+sees: 'Nobody opens our notifications.'
+words: 'notifications, email, return, messages'
 evidence: Strong
 part: Back tomorrow
 ---

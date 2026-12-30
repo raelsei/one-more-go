@@ -1,6 +1,8 @@
 ---
 name: "Uncertain success"
 line: "Nobody plays a round they are sure to win, or sure to lose."
+sees: 'Rounds feel decided long before they end.'
+words: 'predictable, tension, boring, rounds, comeback'
 evidence: Strong
 part: One more round
 ---

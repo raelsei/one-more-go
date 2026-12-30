@@ -1,6 +1,8 @@
 ---
 name: "Surprise rewards"
 line: "Sometimes small, rarely huge, never empty."
+sees: 'Rewards are always the same, so nobody looks forward to them.'
+words: 'loot, chests, drops, boring rewards, random'
 evidence: Medium
 part: One more round
 ---

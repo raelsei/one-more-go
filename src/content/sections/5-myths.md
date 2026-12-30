@@ -1,5 +1,6 @@
 ---
 title: Myths
+sees: 'I read a trick somewhere and want to know if it is true.'
 ---
 
 - **"Unfinished tasks stick in memory."** Not confirmed. People do go back to them, though (14).

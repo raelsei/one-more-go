@@ -1,6 +1,8 @@
 ---
 name: "A streak that forgives"
 line: "A streak brings people back. A broken one shows them the door."
+sees: 'Players who miss one day never return.'
+words: 'daily, return, retention, habit, streak'
 evidence: Strong
 part: Back tomorrow
 ---

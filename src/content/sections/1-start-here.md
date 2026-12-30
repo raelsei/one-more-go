@@ -1,5 +1,6 @@
 ---
 title: Start here
+sees: 'I do not know where to begin.'
 ---
 
 There is no single magic mechanic. Games that hold people share one habit: **something is always about to finish**. A round ends just as an upgrade comes close. You buy the upgrade and a new area appears. What brings players back is how near the next thing is.

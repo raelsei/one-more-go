@@ -1,6 +1,8 @@
 ---
 name: "Curiosity before instructions"
 line: "The first minute does not have to be fun. It has to leave a question open."
+sees: 'People close the game in the first minute.'
+words: 'tutorial, onboarding, start, first minute, quit, leave'
 evidence: Strong
 part: The first minute
 ---

@@ -5,12 +5,13 @@ import { parts } from '../parts.js';
 import { base, mechanics, linkNumbers } from '../guide.js';
 
 const [start, ...rest] = (await getCollection('sections')).sort((a, b) => a.id.localeCompare(b.id));
-const colours = ['#ffffff', '#ff8db4', '#ffcf1f', '#ffffff'];
+const colours = ['#ffffff', '#ff8db4', '#3fd0b0', '#ffffff', '#ffcf1f'];
 const board = mechanics.map(({ n, name, line, href }) => ({ n, name, line, href }));
 ---
 <Page title="One More Go: 24 mechanics that keep people playing" description="Why 24 game mechanics keep people playing, how to build each one, and which numbers to start with. Punch a hole to begin." colour="#ffcf1f">
   <header class="board" id="board">
     <nav aria-label="Site">
+      <a href="#wrong">What is wrong?</a>
       <a href="#mechanics">All mechanics</a>
       <a href="https://github.com/raelsei/one-more-go">GitHub</a>
       <button type="button" id="sound" aria-pressed="true">Sound on</button>
@@ -28,7 +29,20 @@ const board = mechanics.map(({ n, name, line, href }) => ({ n, name, line, href 
   </header>
 
   <main id="guide" tabindex="-1">
-    <section class="part" style="--bg:#ffffff">
+    <section class="part" id="wrong" style="--bg:#ffffff">
+      <div class="plain">
+        <div>
+          <h2>What is wrong with your game?</h2>
+          <label for="ask">Type a word, or pick what sounds like your players.</label>
+          <input type="search" id="ask" placeholder="boring, quit, reward" autocomplete="off">
+          <p class="said" id="found" role="status"></p>
+        </div>
+        <ul class="wrong" id="complaints">
+          {mechanics.map(m => <li data-words={`${m.sees} ${m.words} ${m.name} ${m.line}`.toLowerCase()}><a href={m.href}><span>{m.sees}</span><strong>{m.name}</strong></a></li>)}
+        </ul>
+      </div>
+    </section>
+    <section class="part" style="--bg:#ffcf1f">
       <div class="plain"><h2>{start.data.title}</h2><div class="prose" set:html={linkNumbers(start.rendered.html)} /></div>
     </section>
     <div id="mechanics">
@@ -59,7 +73,8 @@ const board = mechanics.map(({ n, name, line, href }) => ({ n, name, line, href 
       <dl id="stats"></dl>
       <button type="button" class="go" id="reset">Deal me a new board</button>
     </section>
+    <p class="small">More guides for your game: <a href="https://koray.dev/name-the-look/">Name the look</a> for graphics, <a href="https://koray.dev/walk-this-way/">Walk this way</a> for maps, levels and characters.</p>
     <p class="small">Made by <a href="https://github.com/raelsei">raelsei</a>. Code and guide are MIT licensed. Your progress stays in this browser. Fonts: Shrikhand and Onest, <a href={`${base}OFL.txt`}>Open Font License</a>.</p>
   </footer>
-  <script>import '../scripts/board.js';</script>
+  <script>import '../scripts/board.js'; import '../scripts/find.js';</script>
 </Page>

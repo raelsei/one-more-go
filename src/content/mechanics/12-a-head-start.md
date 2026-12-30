@@ -1,6 +1,8 @@
 ---
 name: "A head start"
 line: "An empty bar is a chore. A bar with a little in it is something you already started."
+sees: 'Nobody starts the long goals.'
+words: 'progress, upgrades, grind, slow start, tutorial'
 evidence: Strong
 part: One more lap
 ---

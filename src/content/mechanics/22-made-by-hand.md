@@ -1,6 +1,8 @@
 ---
 name: "Made by hand"
 line: "The crooked shelf you built is worth more than the straight one you bought."
+sees: 'Players do not feel that anything in the game is theirs.'
+words: 'customise, decorate, housing, building, own'
 evidence: Medium
 part: For months
 ---

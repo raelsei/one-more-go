@@ -1,6 +1,8 @@
 ---
 name: "Unfinished business"
 line: "People do not remember unfinished work better. But show it to them and they go back."
+sees: 'Players leave and have no reason to come back.'
+words: 'return, come back, retention, idle, timer'
 evidence: Strong
 part: One more lap
 ---

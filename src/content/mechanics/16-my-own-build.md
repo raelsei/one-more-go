@@ -1,6 +1,8 @@
 ---
 name: "My own build"
 line: "When players think they broke the game, the game is working."
+sees: 'Every run feels the same.'
+words: 'builds, upgrades, same, repetitive, replay, boring'
 evidence: Medium
 part: One more lap
 ---

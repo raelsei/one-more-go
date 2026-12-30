@@ -1,6 +1,8 @@
 ---
 name: "Today's job"
 line: "Nobody should open the game and wonder what to do."
+sees: 'People open the game and do not know what to do.'
+words: 'daily, quests, aimless, nothing to do, return'
 evidence: Medium
 part: Back tomorrow
 ---

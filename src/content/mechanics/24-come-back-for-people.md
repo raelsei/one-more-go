@@ -1,6 +1,8 @@
 ---
 name: "Come back for people"
 line: "Content runs out. Friends do not."
+sees: 'People finish the content and leave for good.'
+words: 'multiplayer, friends, community, endgame, content'
 evidence: Strong
 part: For months
 ---

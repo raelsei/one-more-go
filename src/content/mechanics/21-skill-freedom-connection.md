@@ -1,6 +1,8 @@
 ---
 name: "Skill, freedom, connection"
 line: "The three needs underneath the other 23 mechanics."
+sees: 'It has every trick, and people still do not care.'
+words: 'motivation, meaning, empty, shallow, boring, soul'
 evidence: Strong
 part: For months
 ---

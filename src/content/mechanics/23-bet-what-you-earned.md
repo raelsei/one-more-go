@@ -1,6 +1,8 @@
 ---
 name: "Bet what you earned"
 line: "Fear of losing works best on things you worked for."
+sees: 'There is no tension. Players never risk anything.'
+words: 'risk, stakes, bet, safe, tension, boring'
 evidence: Medium
 part: For months
 ---

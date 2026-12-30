@@ -89,6 +89,22 @@ main { outline: 0; }
 .line { font-size: 1.25rem; line-height: 1.4; margin-top: .8rem; max-width: 30ch; }
 .ev { margin-top: .9rem; font-weight: 700; }
 
+.sees { margin-top: .9rem; max-width: 38ch; }
+.go.ink { margin-top: 1.2rem; background: var(--ink); color: #fff; }
+.said { min-height: 1.6em; margin-top: .5rem; font-weight: 700; }
+#wrong label { display: block; margin: 1.2rem 0 .7rem; max-width: 34ch; }
+#ask { width: 100%; max-width: 24rem; min-height: 52px; padding: .6rem 1rem; font: inherit; color: inherit; background: #fff; border: 3px solid var(--ink); border-radius: 10px; }
+#ask::placeholder { color: #2b0f3ab3; }
+.wrong { list-style: none; padding: 0; border-top: 2px solid #2b0f3a40; }
+.wrong li { border-bottom: 2px solid #2b0f3a40; }
+.wrong li[hidden] { display: none; }
+.wrong a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 13rem); gap: .2rem 1.5rem; align-items: baseline; padding: .8rem 0; text-decoration: none; }
+.wrong strong { font: 400 1.15rem/1.15 Shrikhand, serif; }
+.wrong a:hover strong { text-decoration: underline; }
+.prose pre { padding: 1.2rem 1.4rem; border-radius: 10px; background: var(--ink) !important; color: #fff !important; white-space: pre-wrap; font: 400 1rem/1.55 Onest, sans-serif; }
+.prose pre span { color: inherit !important; }
+.prose code { font: inherit; }
+
 /* Toys */
 .scene svg { display: block; width: 100%; border-radius: 10px; background: #43205a; }
 .scene text { font-family: Shrikhand, serif; }
@@ -141,6 +157,7 @@ footer ::selection { background: var(--yellow); color: var(--ink); }
   .top { display: contents; }
   .slip { position: sticky; top: .5rem; z-index: 4; min-height: 11.5rem; padding: .9rem 1.5rem; gap: .35rem; line-height: 1.45; }
   .slip .big { font-size: 1.5rem; }
+  .wrong a { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: min(13.4vw, 6rem); }
   .lead { font-size: 1.1rem; }
   nav { justify-content: space-between; gap: 0 .6rem; font-size: .9rem; }

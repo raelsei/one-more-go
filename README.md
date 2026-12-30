@@ -15,14 +15,24 @@
 | Back tomorrow | Streaks, daily jobs, clean slates, messages |
 | For months | Skill, freedom and connection, making things, betting what you earned, other people |
 
-After those come three recipes (roguelike, shop or farm, mobile puzzle), retention benchmarks and a short list of myths. Every mechanic says how strong its evidence is.
+After those come ten recipes (from roguelike to tower defence), prices and money, retention benchmarks and a short list of myths. Every mechanic says how strong its evidence is.
+
+## Use it with an AI
+
+[SKILL.md](SKILL.md) teaches a coding agent to find out why players stop and to build the mechanic that fixes it. In Claude Code, Codex, Cursor and others:
+
+```bash
+npx skills add raelsei/one-more-go
+```
+
+Without an agent, every mechanic page has a button that copies a ready request.
 
 ## Change it
 
 The site is built with [Astro](https://astro.build) from the Markdown files. Edit one, push to `main`, and the page updates by itself. Publishing stops if a mechanic is missing one of its fields.
 
 - `src/content/mechanics/`: one file per mechanic. `08-instant-retry.md` is number 8, at `/mechanics/instant-retry/`.
-- `src/content/sections/`: the start, recipes, benchmarks and myths on the home page. Writing `(8)` there links to mechanic 8.
+- `src/content/sections/`: the start, recipes, prices, benchmarks and myths on the home page. Writing `(8)` there links to mechanic 8.
 
 ```bash
 npm install

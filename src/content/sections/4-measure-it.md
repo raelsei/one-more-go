@@ -1,5 +1,6 @@
 ---
 title: Measure it
+sees: 'I cannot tell whether a change helped.'
 ---
 
 Compare yourself with games on the same platform. GameAnalytics data for 2025 covers more than 16,000 mobile games and 3,582 PC games ([report](https://gameanalytics.com/reports/2026-mobile-pc-gaming-benchmarks/)):

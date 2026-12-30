@@ -1,6 +1,8 @@
 ---
 name: "Controls that forgive"
 line: "When a player says \"but I pressed it!\", they are right."
+sees: 'Players say "but I pressed it!"'
+words: 'controls, jump, input, unfair, clumsy, frustrating'
 evidence: Craft
 part: The first minute
 ---

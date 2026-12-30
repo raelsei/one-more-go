@@ -1,6 +1,8 @@
 ---
 name: "Break the losing run"
 line: "Three losses in a row cost far more than three losses."
+sees: 'Players lose three times in a row and are gone.'
+words: 'difficulty, losing streak, stuck, frustrating, rage quit'
 evidence: Strong
 part: One more round
 ---

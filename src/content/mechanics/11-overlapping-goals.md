@@ -1,6 +1,8 @@
 ---
 name: "Overlapping goals"
 line: "When one thing ends, another should be about to."
+sees: 'People stop as soon as they finish one thing.'
+words: 'goals, quests, aimless, stop, nothing to do'
 evidence: Craft
 part: One more lap
 ---

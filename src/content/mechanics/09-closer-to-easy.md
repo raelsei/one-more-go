@@ -1,6 +1,8 @@
 ---
 name: "Closer to easy"
 line: "If you set the difficulty, set it easy. Let the ones who want hard choose hard."
+sees: 'New players call it too hard and leave.'
+words: 'too hard, too easy, difficulty, balance, quit'
 evidence: Strong
 part: One more round
 ---

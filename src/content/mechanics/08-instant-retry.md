@@ -1,6 +1,8 @@
 ---
 name: "Instant retry"
 line: "Every second between losing and trying again is an exit door."
+sees: 'People quit on the game over screen.'
+words: 'restart, respawn, loading, death, slow, quit'
 evidence: Craft
 part: One more round
 ---

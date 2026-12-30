@@ -1,6 +1,8 @@
 ---
 name: "A clean slate"
 line: "New week, new season, new me. And this time I am faster."
+sees: 'Old players are bored and new ones can never catch up.'
+words: 'season, update, veterans, late game, restart, bored'
 evidence: Medium
 part: Back tomorrow
 ---

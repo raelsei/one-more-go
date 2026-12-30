@@ -1,6 +1,8 @@
 ---
 name: "So close"
 line: "If they died at 94%, show them the bar."
+sees: 'Players lose and have no idea how close they were.'
+words: 'death, game over, quit, unfair, progress, pointless'
 evidence: Mixed
 part: One more round
 ---

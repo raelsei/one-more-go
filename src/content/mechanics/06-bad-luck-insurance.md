@@ -1,6 +1,8 @@
 ---
 name: "Bad luck insurance"
 line: "Your unluckiest player is your loudest one."
+sees: 'Someone opened forty chests and still has nothing.'
+words: 'loot, luck, unfair, gacha, pity, drop rate, angry'
 evidence: Craft
 part: One more round
 ---

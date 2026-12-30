@@ -1,6 +1,8 @@
 ---
 name: "A day in two halves"
 line: "Sell by day, explore by night. Each half should make you miss the other."
+sees: 'Doing the same thing gets dull after twenty minutes.'
+words: 'repetitive, boring, loop, pace, day and night'
 evidence: Craft
 part: One more lap
 ---
