@@ -1,6 +1,6 @@
-@font-face { font-family: Shrikhand; src: url(fonts/shrikhand.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Onest; src: url(fonts/onest-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Onest; src: url(fonts/onest-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Shrikhand; src: url(../fonts/shrikhand.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Onest; src: url(../fonts/onest-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Onest; src: url(../fonts/onest-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 
 :root {
   --yellow: #ffcf1f; --ink: #2b0f3a; --pink: #ff5c96; --red: #d3203c; --blue: #2a3fd0; --green: #00755f;
@@ -15,6 +15,7 @@ a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: .09
 a:hover { text-decoration-thickness: .16em; }
 button { font: inherit; color: inherit; cursor: pointer; }
 ::selection { background: var(--ink); color: var(--yellow); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: 1rem; top: -5rem; z-index: 9; background: var(--ink); color: #fff; padding: .7rem 1rem; }
 .skip:focus { top: 1rem; }
@@ -52,7 +53,7 @@ h1 { font-size: clamp(3.4rem, 8.2vw, 6rem); letter-spacing: -.015em; }
 /* Guide */
 main { outline: 0; }
 .part { position: relative; background: var(--bg); padding: clamp(3.5rem, 8vw, 6.5rem) clamp(1rem, 4vw, 3.5rem); }
-.part + .part::before, footer::before { content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 14px; background: radial-gradient(circle at 14px 14px, var(--bg) 9.5px, #0000 10px) 0 0 / 28px 14px repeat-x; }
+.part + .part::before, #mechanics .part::before, #mechanics + .part::before, footer::before { content: ""; position: absolute; left: 0; right: 0; top: -13px; height: 14px; background: radial-gradient(circle at 14px 14px, var(--bg) 9.5px, #0000 10px) 0 0 / 28px 14px repeat-x; }
 .part > * { width: min(100%, 1160px); margin-inline: auto; }
 .part h2 { font-size: clamp(2.6rem, 6.5vw, 5rem); letter-spacing: -.01em; }
 .prose { max-width: 68ch; }
@@ -65,20 +66,33 @@ main { outline: 0; }
 .prose p + ul, .prose p + ol { margin-top: .4rem; }
 .ref { display: inline-grid; place-items: center; min-width: 1.65em; height: 1.65em; border-radius: 50%; background: var(--ink); color: #fff; font-size: .8em; font-weight: 700; text-decoration: none; vertical-align: .08em; }
 .ref:hover { background: var(--red); }
-.list { list-style: none; padding: 0; margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: .2rem 1.8rem; }
-.list a { display: inline-block; padding: .35rem 0; font-weight: 700; }
+.num { display: grid; place-items: center; flex: none; width: 1.75em; height: 1.75em; border-radius: 50%; background: var(--ink); color: var(--bg); font: 400 1.35rem/1 Shrikhand, serif; }
+.list { list-style: none; padding: 0; }
+.list li + li { margin-top: 1.7rem; }
+.list a { display: flex; align-items: center; gap: .9rem; text-decoration: none; }
+.list strong { font: 400 clamp(1.5rem, 2.6vw, 2rem)/1.1 Shrikhand, serif; }
+.list a:hover strong { text-decoration: underline; text-decoration-thickness: .07em; }
+.list p { margin: .3rem 0 0 3.25rem; max-width: 48ch; }
 
-.mech { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 5rem); margin-top: clamp(4.5rem, 9vw, 7.5rem); scroll-margin-top: 2rem; }
-.mech > .side { align-self: start; position: sticky; top: 2rem; }
-.mech h3 { font-size: clamp(2rem, 3.8vw, 3rem); }
-.mech h3 span { display: grid; place-items: center; width: 1.75em; height: 1.75em; margin-bottom: .35em; border-radius: 50%; background: var(--ink); color: var(--bg); font-size: .62em; }
+/* One mechanic */
+.page { min-height: 100svh; padding-top: 1rem; display: flex; flex-direction: column; }
+.home { font: 400 1.35rem/1 Shrikhand, serif; margin-right: auto; text-decoration: none; }
+.mech { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 5rem); margin-top: clamp(2.5rem, 6vw, 5rem); }
+.mech > .side { align-self: start; }
+.mech h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); letter-spacing: -.01em; }
+.mech h1 .num { margin-bottom: .5em; }
+.turn { justify-content: space-between; align-items: start; gap: 1.5rem 3rem; margin-top: auto; padding-top: clamp(3.5rem, 8vw, 6rem); }
+.turn a { max-width: 22rem; text-decoration: none; }
+.turn a:last-child { text-align: right; margin-left: auto; }
+.turn strong { display: block; font: 400 1.6rem/1.15 Shrikhand, serif; }
+.turn a:hover strong { text-decoration: underline; text-decoration-thickness: .07em; }
 .line { font-size: 1.25rem; line-height: 1.4; margin-top: .8rem; max-width: 30ch; }
 .ev { margin-top: .9rem; font-weight: 700; }
-.back { display: inline-block; margin-top: 1.4rem; }
 
 /* Toys */
 .toy { background: var(--ink); color: #fff; border-radius: 14px; padding: 1.3rem; margin-top: 1.6rem; display: grid; gap: .9rem; }
 .toy :focus-visible, footer :focus-visible { outline-color: var(--yellow); }
+.toy:empty { display: none; }
 .toy p { font-variant-numeric: tabular-nums; line-height: 1.45; }
 .toy .say { min-height: 2.9em; }
 .go { border: 0; border-radius: 10px; background: var(--yellow); color: var(--ink); font-weight: 700; padding: .85rem 1.3rem; min-height: 48px; transition: transform .15s var(--out); }
@@ -105,9 +119,8 @@ main { outline: 0; }
 .days i { aspect-ratio: 1; border-radius: 8px; background: #43205a; display: grid; place-items: center; font: 700 .85rem Onest, sans-serif; }
 .days .hit { background: var(--yellow); color: var(--ink); } .days .ice { background: #a9e4ff; color: var(--ink); } .days .gone { background: var(--red); }
 
-.scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 30rem; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: .7rem .8rem .7rem 0; border-bottom: 2px solid #2b0f3a40; }
+table { display: block; overflow-x: auto; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .7rem 1.4rem .7rem 0; border-bottom: 2px solid #2b0f3a40; }
 
 footer { --bg: var(--ink); position: relative; background: var(--ink); color: #fff; padding: clamp(4rem, 9vw, 7rem) clamp(1rem, 4vw, 3.5rem) 2.5rem; }
 footer > * { width: min(100%, 1160px); margin-inline: auto; }
@@ -121,7 +134,6 @@ footer ::selection { background: var(--yellow); color: var(--ink); }
 
 @media (max-width: 820px) {
   .top, .plain, .mech { grid-template-columns: minmax(0, 1fr); }
-  .mech > .side { position: static; }
   .top { display: contents; }
   .slip { position: sticky; top: .5rem; z-index: 4; min-height: 11.5rem; padding: .9rem 1.5rem; gap: .35rem; line-height: 1.45; }
   .slip .big { font-size: 1.5rem; }

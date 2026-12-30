@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { parts } from '../../parts.js';
+import { base, mechanics } from '../../guide.js';
+import { playable } from '../../scripts/playable.js';
+
+export const getStaticPaths = () => mechanics.map(m => ({ params: { slug: m.slug }, props: { m } }));
+const { m } = Astro.props;
+const { Content } = await render(m.entry);
+const before = mechanics[m.n - 2], next = mechanics[m.n];
+const colour = parts[m.part];
+---
+<Page title={`${m.name}: One More Go`} description={m.line} colour={colour}>
+  <div class="part page" style={`--bg:${colour}`} data-mechanic={m.n}>
+    <nav aria-label="Site">
+      <a class="home" href={base}>One More Go</a>
+      <a href={`https://github.com/raelsei/one-more-go/edit/main/src/content/mechanics/${m.entry.id}.md`}>Edit this page</a>
+      <button type="button" id="sound" aria-pressed="true">Sound on</button>
+    </nav>
+    <main id="guide" tabindex="-1">
+      <article class="mech">
+        <div class="side">
+          <h1><span class="num">{m.n}</span>{m.name}</h1>
+          <p class="line">{m.line}</p>
+          <p class="ev">Evidence: {m.evidence}</p>
+          {playable.includes(m.n) && <div class="toy" data-toy={m.n}></div>}
+        </div>
+        <div class="prose"><Content /></div>
+      </article>
+    </main>
+    <nav class="turn" aria-label="Mechanics">
+      {before ? <a href={before.href}>Back<strong>{before.name}</strong></a> : <span />}
+      {next ? <a href={next.href}>Next<strong>{next.name}</strong></a> : <a href={`${base}#you`}>That was the last one<strong>What kept you here</strong></a>}
+    </nav>
+  </div>
+  <script>import '../../scripts/toys.js';</script>
+</Page>
