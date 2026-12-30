@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import Scene from '../../components/Scene.astro';
 import Page from '../../layouts/Page.astro';
 import { parts } from '../../parts.js';
 import { base, mechanics } from '../../guide.js';
@@ -24,7 +25,7 @@ const colour = parts[m.part];
           <h1><span class="num">{m.n}</span>{m.name}</h1>
           <p class="line">{m.line}</p>
           <p class="ev">Evidence: {m.evidence}</p>
-          {playable.includes(m.n) && <div class="toy" data-toy={m.n}></div>}
+          {playable.includes(m.n) ? <div class="toy" data-toy={m.n}></div> : <Scene n={m.n} />}
         </div>
         <div class="prose"><Content /></div>
       </article>

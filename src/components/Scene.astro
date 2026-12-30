@@ -1,0 +1,32 @@
+---
+import { scenes } from '../scripts/scenes.js';
+const { n } = Astro.props;
+const scene = scenes[n];
+---
+<figure class="toy scene" data-scene={n}>
+  <svg viewBox="0 0 320 180" role="img" aria-label={scene.caption} set:html={scene.draw(scene.still)} />
+  <figcaption>{scene.caption}</figcaption>
+  <button type="button" class="quiet" hidden>Pause</button>
+</figure>
+<script>
+  import { scenes } from '../scripts/scenes.js';
+  document.querySelectorAll('[data-scene]').forEach(box => {
+    const { draw, seconds, still } = scenes[box.dataset.scene], svg = box.querySelector('svg'), button = box.querySelector('button');
+    let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false, time = playing ? 0 : still * seconds, last = 0, frame = 0;
+    const step = now => {
+      time += Math.min(100, now - (last || now)) / 1000;
+      last = now;
+      svg.innerHTML = draw(time / seconds % 1);
+      frame = requestAnimationFrame(step);
+    };
+    const update = () => {
+      cancelAnimationFrame(frame);
+      last = 0;
+      if (playing && visible) frame = requestAnimationFrame(step);
+      button.textContent = playing ? 'Pause' : 'Play';
+    };
+    button.hidden = false;
+    button.onclick = () => { playing = !playing; update(); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(box);
+  });
+</script>

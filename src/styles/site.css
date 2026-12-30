@@ -90,6 +90,10 @@ main { outline: 0; }
 .ev { margin-top: .9rem; font-weight: 700; }
 
 /* Toys */
+.scene svg { display: block; width: 100%; border-radius: 10px; background: #43205a; }
+.scene text { font-family: Shrikhand, serif; }
+.quiet { justify-self: start; background: none; border: 0; padding: .5rem 0; text-decoration: underline; text-underline-offset: .18em; }
+.quiet[hidden] { display: none; }
 .toy { background: var(--ink); color: #fff; border-radius: 14px; padding: 1.3rem; margin-top: 1.6rem; display: grid; gap: .9rem; }
 .toy :focus-visible, footer :focus-visible { outline-color: var(--yellow); }
 .toy:empty { display: none; }

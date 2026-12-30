@@ -2,7 +2,7 @@
 
 24 game mechanics that keep people playing: why each one holds, how to build it, and which numbers to start with. Taken from research and from games that do it well.
 
-- **Play it:** [koray.dev/one-more-go](https://koray.dev/one-more-go/). Punch a hole, get a mechanic. Seven of them are playable.
+- **Play it:** [koray.dev/one-more-go](https://koray.dev/one-more-go/). Punch a hole, get a mechanic. Seven of them are playable and the other 17 are animated.
 - **Read it:** every mechanic is a Markdown file in [src/content/mechanics](src/content/mechanics), with sources.
 
 ## What is inside
