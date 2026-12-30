@@ -3,100 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fun or Hook?</title>
-<meta name="description" content="20 common game mechanics, checked against the research on play and addiction.">
-<style>
-:root {
-  color-scheme: light dark;
-  --bg: light-dark(#f4f6f8, #11151a); --panel: light-dark(#fff, #1a2027);
-  --ink: light-dark(#17202a, #e8edf2); --soft: light-dark(#51606f, #a3b0bd); --line: light-dark(#d5dce3, #303a45);
-  --harm: light-dark(#b3261e, #ff8a80); --mixed: light-dark(#8a5300, #ffbf66);
-  --experience: light-dark(#0b62a8, #7fc1ff); --craft: light-dark(#4f5d6b, #9fb0c0);
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
-main { max-width: 62rem; margin: auto; padding: 4rem 1.25rem; }
-h1 { font-size: clamp(2.75rem, 9vw, 5.5rem); line-height: 1; letter-spacing: -.035em; margin: 0 0 1.25rem; }
-h2 { font-size: 1.75rem; line-height: 1.2; margin: 4.5rem 0 .75rem; }
-h3 { font-size: 1.25rem; margin: 0; }
-p { max-width: 42rem; margin: 0 0 1rem; }
-a { color: inherit; text-underline-offset: .2em; }
-:focus-visible { outline: 3px solid var(--experience); outline-offset: 3px; }
-.lead { font-size: 1.3rem; }
-.soft { color: var(--soft); }
-[data-grade=harm] { --g: var(--harm); } [data-grade=mixed] { --g: var(--mixed); }
-[data-grade=experience] { --g: var(--experience); } [data-grade=craft] { --g: var(--craft); }
-.tiles { display: grid; grid-template-columns: repeat(10, 1fr); gap: .4rem; margin: 2.5rem 0 1.5rem; padding: 0; list-style: none; }
-.tiles a { display: grid; place-items: center; aspect-ratio: 1; border-radius: .4rem; background: var(--g); color: var(--bg); font-weight: 700; text-decoration: none; }
-.tiles a:hover { filter: brightness(1.15); }
-.key { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem 1.5rem; margin: 0; }
-.key dt, .grade { color: var(--g); font-weight: 700; }
-.key dd { margin: 0; color: var(--soft); font-size: .95rem; }
-.calc { background: var(--panel); border: 1px solid var(--line); border-radius: .75rem; padding: 1.5rem; }
-.calc label { display: inline-block; margin: 0 1.5rem 1rem 0; font-weight: 600; }
-.calc input { display: block; width: 9rem; margin-top: .3rem; padding: .5rem; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--soft); border-radius: .4rem; }
-.calc output { display: block; font-size: 1.2rem; max-width: 42rem; }
-article { display: grid; grid-template-columns: 15rem 1fr; gap: .5rem 2rem; padding: 1.75rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-article p:last-child { margin: 0; }
-article header p { margin: .25rem 0 0; font-size: .95rem; }
-@media (max-width: 42rem) { main { padding-top: 2.5rem; } article { grid-template-columns: 1fr; } .tiles { grid-template-columns: repeat(5, 1fr); } }
-</style>
+<title>One More Go: 24 mechanics that keep people playing</title>
+<meta name="description" content="Why 24 game mechanics keep people playing, how to build each one, and which numbers to start with. Punch a hole to begin.">
+<meta property="og:title" content="One More Go">
+<meta property="og:description" content="24 game mechanics that keep people playing. One is under every hole.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffcf1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcf1f'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%232b0f3a'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23ff5c96'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="site.js"></script>
 </head>
 <body>
-<main>
-  <h1>Fun or Hook?</h1>
-  <p class="lead">What keeps people playing, and when does it become a hook? We checked 20 common game mechanics against the research.</p>
-  <p class="soft">Only two of the 20 touch research on compulsive play, and only one is linked to harm: random rewards, when they are sold.</p>
-
-  <ol class="tiles" id="tiles" aria-label="The 20 mechanics, coloured by evidence"></ol>
-  <dl class="key" id="key"></dl>
-
-  <h2>What a guaranteed drop does to the odds</h2>
-  <p>Say a chest has a 5% jackpot, guaranteed by chest 30. The guarantee changes the real odds, so “5%” alone would be the wrong number to show players.</p>
-  <div class="calc">
-    <label>Chance per chest (%)<input id="rate" type="number" min="0.1" max="100" step="any" value="5"></label>
-    <label>Guaranteed on chest<input id="pity" type="number" min="1" max="1000" step="1" value="30"></label>
-    <output id="odds" for="rate pity"></output>
+<a class="skip" href="#guide">Skip to the guide</a>
+<header class="board" id="board">
+  <nav aria-label="Site">
+    <a href="#guide">Read in order</a>
+    <a href="GUIDE.md">Markdown</a>
+    <a href="https://github.com/raelsei/one-more-go">GitHub</a>
+    <button type="button" id="sound" aria-pressed="true">Sound on</button>
+  </nav>
+  <div class="top">
+    <div>
+      <h1>One More Go</h1>
+      <p class="lead">24 mechanics that keep people playing, taken from research and from games that do it well.</p>
+    </div>
+    <div class="slip" id="slip" aria-live="polite">
+      <noscript><p>The board needs JavaScript. <a href="GUIDE.md">The whole guide is also a plain file.</a></p></noscript>
+    </div>
   </div>
-
-  <h2>All 20, one by one</h2>
-  <div id="list"></div>
-  <noscript><p>This list needs JavaScript. The same findings are in README.md and mechanics.js.</p></noscript>
-
-  <h2>Studies cited here</h2>
-  <ul id="sources"></ul>
-  <p class="soft">This is not medical advice.</p>
-</main>
-<script src="mechanics.js"></script>
-<script>
-const $ = (id) => document.getElementById(id);
-const link = ([text, url]) => url ? `<a href="${url}">${text}</a>` : `${text} <span class="soft">(no source found)</span>`;
-
-$("tiles").innerHTML = MECHANICS.map((m) =>
-  `<li data-grade="${m.grade}"><a href="#m${m.id}" title="${m.name}" aria-label="${m.id}. ${m.name}: ${GRADES[m.grade].label}">${m.id}</a></li>`).join("");
-$("key").innerHTML = Object.entries(GRADES).map(([key, g]) =>
-  `<div data-grade="${key}"><dt>${MECHANICS.filter((m) => m.grade === key).length} · ${g.label}</dt><dd>${g.means}</dd></div>`).join("");
-$("list").innerHTML = MECHANICS.map((m) => `
-  <article id="m${m.id}" data-grade="${m.grade}">
-    <header><h3>${m.id}. ${m.name}</h3><p class="grade">${GRADES[m.grade].label}</p><p>Seen in ${link(m.game)}</p></header>
-    <div><p><strong>${m.idea}</strong></p><p>${m.finding}</p>
-    ${m.sources ? `<p class="soft">${m.sources.map((s) => link(SOURCES[s])).join("<br>")}</p>` : ""}
-    <p><strong>Keep it fair:</strong> ${m.keep}</p></div>
-  </article>`).join("");
-$("sources").innerHTML = Object.values(SOURCES).map((s) => `<li>${link(s)}</li>`).join("");
-
-function showOdds() {
-  if (!$("rate").validity.valid || !$("pity").validity.valid || !$("rate").value || !$("pity").value) {
-    $("odds").textContent = "Enter a chance from 0.1 to 100 and a whole chest number from 1 to 1000.";
-    return;
-  }
-  const pity = Number($("pity").value);
-  const o = chestOdds($("rate").value / 100, pity);
-  const pct = (x) => (x * 100).toFixed(1) + "%";
-  $("odds").textContent = `Over time ${pct(o.realRate)} of chests pay out, or one in ${o.averageChests.toFixed(1)}. ${pct(o.reachesPity)} of jackpots arrive only on chest ${pity}, the guaranteed one.`;
-}
-$("rate").oninput = $("pity").oninput = showOdds;
-showOdds();
-</script>
+  <div class="holes" id="holes" role="group" aria-label="Punch board with 24 holes"></div>
+</header>
+<main id="guide" tabindex="-1"></main>
+<footer>
+  <section class="you" id="you" aria-labelledby="you-title">
+    <h2 id="you-title">What kept you here</h2>
+    <p id="verdict"></p>
+    <dl id="stats"></dl>
+    <button type="button" class="go" id="reset">Deal me a new board</button>
+  </section>
+  <p class="small">Made by <a href="https://github.com/raelsei">raelsei</a>. Code and guide are MIT licensed. Your progress stays in this browser. Fonts: Shrikhand and Onest, <a href="fonts/OFL.txt">Open Font License</a>.</p>
+</footer>
 </body>
 </html>
