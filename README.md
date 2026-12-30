@@ -19,7 +19,7 @@ After those come three recipes (roguelike, shop or farm, mobile puzzle), retenti
 
 ## Change it
 
-The site is built with [Astro](https://astro.build) from the Markdown files. Edit one and rebuild.
+The site is built with [Astro](https://astro.build) from the Markdown files. Edit one, push to `main`, and the page updates by itself. Publishing stops if a mechanic is missing one of its fields.
 
 - `src/content/mechanics/`: one file per mechanic. `08-instant-retry.md` is number 8, at `/mechanics/instant-retry/`.
 - `src/content/sections/`: the start, recipes, benchmarks and myths on the home page. Writing `(8)` there links to mechanic 8.
