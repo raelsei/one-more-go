@@ -1,4 +1,4 @@
-import { el, calm, pct, state, save, tone, good, play } from './shared.js';
+import { el, calm, pct, tone, good, play } from './shared.js';
 import { chestOdds } from './odds.js';
 
 /* Toys. Keyed by mechanic number, listed in playable.js. Each returns the nodes that go inside its panel. */
@@ -131,6 +131,5 @@ const toys = {
   },
 };
 
-state.last = +document.querySelector('[data-mechanic]').dataset.mechanic;
-save();
+
 document.querySelectorAll('[data-toy]').forEach(box => box.append(...toys[box.dataset.toy]()));

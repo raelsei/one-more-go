@@ -1,6 +1,6 @@
 // Animated pictures for the mechanics that have no toy. Each scene draws itself for a moment t (0 to 1) in a 320 x 180 box.
 // `still` is the moment shown before JavaScript starts and to people who prefer reduced motion.
-const Y = '#ffcf1f', P = '#ff5c96', G = '#1fc9a4', W = '#ffffff', R = '#e2385a', B = '#a9e4ff', D = '#2b0f3a', M = '#76528f';
+const Y = '#ffc21a', P = '#ff8ec4', G = '#17b67e', W = '#ffffff', R = '#ff4f2e', B = '#a9e4ff', D = '#160f0c', M = '#7d665c';
 
 const clamp = x => Math.max(0, Math.min(1, x));
 const lin = (t, a, b) => clamp((t - a) / (b - a));

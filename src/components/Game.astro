@@ -1,0 +1,19 @@
+---
+// The letter game. Without `only` it starts bare and every loss adds a mechanic. With `only` it shows one mechanic on and off.
+import { mechanics } from '../guide.js';
+import { switches } from '../scripts/level.js';
+const { only } = Astro.props;
+const names = Object.fromEntries(Object.keys(switches).map(n => [n, mechanics[n - 1].name]));
+---
+<section id="game" class:list={['game', only && 'small-game']} data-mode="title" data-only={only} data-names={JSON.stringify(names)} aria-label="A small game made of words">
+  <slot />
+  <div class="field">
+    <canvas id="field" tabindex="0" aria-label="The game. Press space or tap to jump."></canvas>
+    <div class="panel" id="panel"></div>
+  </div>
+  <p class="hidden" id="told" role="status"></p>
+  <div class="chips" role="group" aria-label={only ? 'Switch' : 'Mechanics in this game'}>
+    {Object.keys(switches).filter(n => !only || +n === only).map(n => <button type="button" data-switch={n} aria-pressed="false" title={switches[n]}><i aria-hidden="true"></i>{names[n]}</button>)}
+  </div>
+</section>
+<script>import '../scripts/game.js';</script>

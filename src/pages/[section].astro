@@ -1,0 +1,16 @@
+---
+import Page from '../layouts/Page.astro';
+import { parts } from '../parts.js';
+import { linkNumbers, sections } from '../guide.js';
+
+export const getStaticPaths = () => sections.map((s, i) => ({ params: { section: s.slug }, props: { s, i } }));
+const { s, i } = Astro.props;
+const colour = Object.values(parts)[i % 5], next = sections[(i + 1) % sections.length];
+---
+<Page title={`${s.title}: One More Go`} description={s.sees ?? 'Where the numbers and claims in this guide come from.'} colour={colour}>
+  <main id="guide" tabindex="-1" class="part page" style={`--bg:${colour}`}>
+    <h1 data-walk>{s.title.split(' ').map(w => <><span>{w}</span>{' '}</>)}</h1>
+    <article class="prose sheet" set:html={linkNumbers(s.entry.rendered.html)} />
+    <nav class="turn" aria-label="Pages"><a href={next.href}>Next<strong>{next.title}</strong></a></nav>
+  </main>
+</Page>

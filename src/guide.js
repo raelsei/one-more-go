@@ -12,3 +12,8 @@ export const linkNumbers = html => html.replace(/\((\d{1,2})\)/g, (all, n) => {
   const m = mechanics[n - 1];
   return m ? `<a class="ref" href="${m.href}" aria-label="Mechanic ${n}: ${m.name}">${n}</a>` : all;
 });
+
+// Pages around the mechanics: 3-prices-and-money.md is at /prices-and-money/.
+export const sections = (await getCollection('sections'))
+  .map(entry => ({ ...entry.data, entry, slug: entry.id.slice(2), href: `${base}${entry.id.slice(2)}/` }))
+  .sort((a, b) => a.entry.id.localeCompare(b.entry.id));

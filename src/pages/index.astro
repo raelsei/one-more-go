@@ -1,80 +1,47 @@
 ---
-import { getCollection } from 'astro:content';
+import Game from '../components/Game.astro';
 import Page from '../layouts/Page.astro';
 import { parts } from '../parts.js';
-import { base, mechanics, linkNumbers } from '../guide.js';
-
-const [start, ...rest] = (await getCollection('sections')).sort((a, b) => a.id.localeCompare(b.id));
-const colours = ['#ffffff', '#ff8db4', '#3fd0b0', '#ffffff', '#ffcf1f'];
-const board = mechanics.map(({ n, name, line, href }) => ({ n, name, line, href }));
+import { mechanics, sections } from '../guide.js';
 ---
-<Page title="One More Go: 24 mechanics that keep people playing" description="Why 24 game mechanics keep people playing, how to build each one, and which numbers to start with. Punch a hole to begin." colour="#ffcf1f">
-  <header class="board" id="board">
-    <nav aria-label="Site">
-      <a href="#wrong">What is wrong?</a>
-      <a href="#mechanics">All mechanics</a>
-      <a href="https://github.com/raelsei/one-more-go">GitHub</a>
-      <button type="button" id="sound" aria-pressed="true">Sound on</button>
-    </nav>
-    <div class="top">
-      <div>
-        <h1>One More Go</h1>
-        <p class="lead">24 mechanics that keep people playing, taken from research and from games that do it well.</p>
+<Page home title="One More Go: 24 mechanics that keep people playing" description="Play a game that is boring on purpose and add one mechanic after every loss. Then build the same 24 mechanics into your own game." colour="#ff4f2e">
+  <Game>
+    <header class="title">
+      <h1 data-walk><span>One</span> <span>More</span> <span>Go</span></h1>
+      <div class="lead">
+        <p>This game is boring on purpose. Every time you lose, you add one mechanic to it. See how long you stay.</p>
+        <button type="button" class="go" id="play">Play</button>
       </div>
-      <div class="slip" id="slip" aria-live="polite">
-        <noscript><p>The board needs JavaScript. <a href="#mechanics">All 24 mechanics are listed below.</a></p></noscript>
-      </div>
-    </div>
-    <div class="holes" id="holes" role="group" aria-label="Punch board with 24 holes" data-mechanics={JSON.stringify(board)}></div>
-  </header>
-
+    </header>
+  </Game>
   <main id="guide" tabindex="-1">
     <section class="part" id="wrong" style="--bg:#ffffff">
-      <div class="plain">
-        <div>
-          <h2>What is wrong with your game?</h2>
-          <label for="ask">Type a word, or pick what sounds like your players.</label>
-          <input type="search" id="ask" placeholder="boring, quit, reward" autocomplete="off">
-          <p class="said" id="found" role="status"></p>
-        </div>
-        <ul class="wrong" id="complaints">
-          {mechanics.map(m => <li data-words={`${m.sees} ${m.words} ${m.name} ${m.line}`.toLowerCase()}><a href={m.href}><span>{m.sees}</span><strong>{m.name}</strong></a></li>)}
-        </ul>
+      <h2>What is wrong with your game?</h2>
+      <div class="find">
+        <label for="ask">Type a word, or pick what sounds like your players.</label>
+        <input type="search" id="ask" placeholder="boring, quit, reward" autocomplete="off">
+        <p class="said" id="found" role="status"></p>
       </div>
-    </section>
-    <section class="part" style="--bg:#ffcf1f">
-      <div class="plain"><h2>{start.data.title}</h2><div class="prose" set:html={linkNumbers(start.rendered.html)} /></div>
+      <ul class="wrong" id="complaints">
+        {mechanics.map(m => <li style={`--c:${parts[m.part]}`} data-words={`${m.sees} ${m.words} ${m.name} ${m.line}`.toLowerCase()}><a href={m.href}><span>{m.sees}</span><strong>{m.name}</strong></a></li>)}
+      </ul>
     </section>
     <div id="mechanics">
       {Object.entries(parts).map(([part, colour]) => (
         <section class="part" style={`--bg:${colour}`}>
-          <div class="plain">
-            <h2>{part}</h2>
-            <ol class="list">
-              {mechanics.filter(m => m.part === part).map(m => (
-                <li><a href={m.href}><span class="num">{m.n}</span><strong>{m.name}</strong></a><p>{m.line}</p></li>
-              ))}
-            </ol>
-          </div>
+          <h2 class="small-title">{part}</h2>
+          <ol class="list" start={mechanics.find(m => m.part === part).n}>
+            {mechanics.filter(m => m.part === part).map(m => <li><a href={m.href}><strong>{m.name}</strong><span>{m.line}</span></a></li>)}
+          </ol>
         </section>
       ))}
     </div>
-    {rest.map((s, i) => (
-      <section class="part" style={`--bg:${colours[i % colours.length]}`}>
-        <div class="plain"><h2>{s.data.title}</h2><div class="prose" set:html={linkNumbers(s.rendered.html)} /></div>
-      </section>
-    ))}
-  </main>
-
-  <footer>
-    <section class="you" id="you" aria-labelledby="you-title">
-      <h2 id="you-title">What kept you here</h2>
-      <p id="verdict"></p>
-      <dl id="stats"></dl>
-      <button type="button" class="go" id="reset">Deal me a new board</button>
+    <section class="part" style="--bg:#ffffff">
+      <h2>Then put them together</h2>
+      <ul class="wrong">
+        {sections.map((s, i) => <li style={`--c:${Object.values(parts)[i % 5]}`}><a href={s.href}><span>{s.sees ?? 'Where does all this come from?'}</span><strong>{s.title}</strong></a></li>)}
+      </ul>
     </section>
-    <p class="small">More guides for your game: <a href="https://koray.dev/name-the-look/">Name the look</a> for graphics, <a href="https://koray.dev/walk-this-way/">Walk this way</a> for maps, levels and characters.</p>
-    <p class="small">Made by <a href="https://github.com/raelsei">raelsei</a>. Code and guide are MIT licensed. Your progress stays in this browser. Fonts: Shrikhand and Onest, <a href={`${base}OFL.txt`}>Open Font License</a>.</p>
-  </footer>
-  <script>import '../scripts/board.js'; import '../scripts/find.js';</script>
+  </main>
+  <script>import '../scripts/find.js';</script>
 </Page>
