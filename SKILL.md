@@ -15,4 +15,4 @@ Turn "people stop playing" into one named mechanic at a time.
 6. **Prove it.** Measure the same number again. For prices, use the script in `src/content/sections/3-prices-and-money.md`. Whether it is fun needs a person: tell the user exactly what to watch for, and never claim that players will like it.
 7. Tell the user what you changed in plain words, and name the next mechanic you would try.
 
-For light, effects, animation and camera use [name-the-look](https://github.com/raelsei/name-the-look). For maps, levels, enemies and characters use [walk-this-way](https://github.com/raelsei/walk-this-way).
+For light, effects, animation and camera use [name-the-look](https://github.com/raelsei/name-the-look). For maps, levels, enemies and characters use [walk-this-way](https://github.com/raelsei/walk-this-way). For sound, interface and accessibility use [loud-and-clear](https://github.com/raelsei/loud-and-clear).
